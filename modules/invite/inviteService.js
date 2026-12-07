@@ -19,6 +19,7 @@ export const createInviteService = async ({
 }) => {
   // Check Existing User
   const existingUser = await User.findOne({ email });
+  console.log("Existing User:", existingUser);
 
   if (existingUser) {
     throw new Error("Email already registered.");

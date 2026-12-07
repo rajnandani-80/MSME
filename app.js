@@ -1,4 +1,5 @@
 import express from 'express';
+import cors from "cors";
 const app = express();
 
 import cookieParser from "cookie-parser";
@@ -36,25 +37,29 @@ app.use((req, res, next) => {
 
 app.use(express.json());
 app.use(cookieParser());
+app.use(cors({
+  origin: process.env.FRONTEND_ORIGIN || "http://localhost:5173",
+  credentials: true,
+}));
 
-app.use('/organization',orgRoutes);
-app.use('/auth',authRoutes);
-app.use('/invite',inviteRoutes);
-app.use('/super-admin',superAdminRoutes);
-app.use('/department',departmentRoutes);
-app.use('/category',categoryRoutes);
-app.use('/unit',unitRoutes);
-app.use('/approval-rule',approvalRuleRoutes);
-app.use('/user',userRoutes);
-app.use('/vendor',vendorRoutes);
-app.use('/product',productRoutes);
-app.use('/vendor-offer',vendorOfferRoutes);
-app.use('/product-request',productReqRoutes);
-app.use('/purchase-order',purchaseOrderRoutes);
-app.use('/good-receipts',goodReceiptRoutes);
-app.use('/inventory',inventoryRoutes);
-app.use('/dashboard',dashboardRoutes);
-app.use('/audit-log',auditLogRoutes);
+app.use('/api/organization', orgRoutes);
+app.use('/api/auth', authRoutes);
+app.use('/api/invite', inviteRoutes);
+app.use('/api/super-admin', superAdminRoutes);
+app.use('/api/department', departmentRoutes);
+app.use('/api/category', categoryRoutes);
+app.use('/api/unit', unitRoutes);
+app.use('/api/approval-rule', approvalRuleRoutes);
+app.use('/api/user', userRoutes);
+app.use('/api/vendor', vendorRoutes);
+app.use('/api/product', productRoutes);
+app.use('/api/vendor-offer', vendorOfferRoutes);
+app.use('/api/product-request', productReqRoutes);
+app.use('/api/purchase-order', purchaseOrderRoutes);
+app.use('/api/good-receipts', goodReceiptRoutes);
+app.use('/api/inventory', inventoryRoutes);
+app.use('/api/dashboard', dashboardRoutes);
+app.use('/api/audit-log', auditLogRoutes);
 
 
 

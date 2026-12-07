@@ -14,6 +14,7 @@ import {
 
 const goodReceiptRoutes = express.Router();
 
+goodReceiptRoutes.use(authenticate);
 
 
 goodReceiptRoutes.post(

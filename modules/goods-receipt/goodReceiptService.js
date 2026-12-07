@@ -93,17 +93,19 @@ export const createGoodsReceiptService = async ({
     // Validate quantity
     // -----------------------------------
 
-    const totalReceived =
-      receivedItem.quantityReceived +
-      receivedItem.quantityDamaged;
-
-
-    if (totalReceived > poItem.quantity) {
+    if (receivedItem.quantityReceived > poItem.quantity) {
 
       throw new Error(
         `Received quantity for product ${receivedItem.productId} cannot exceed ordered quantity.`
+
       );
 
+    }
+
+    if (receivedItem.quantityDamaged > receivedItem.quantityReceived) {
+      throw new Error(
+        `Damaged quantity for product ${receivedItem.productId} cannot exceed received quantity.`
+      );
     }
 
 
@@ -189,6 +191,8 @@ export const createGoodsReceiptService = async ({
           usableQuantity,
 
         type: "PURCHASE_RECEIPT",
+
+        performedBy: receivedBy,
 
         referenceId:
           goodsReceipt._id,

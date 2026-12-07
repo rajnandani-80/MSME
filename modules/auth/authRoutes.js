@@ -17,7 +17,7 @@ import {
 authRoutes.post('/login', userLogin);
 
 // Refresh Token - /auth/refresh-token
-authRoutes.post('/refresh-token', authenticate, refreshToken);
+authRoutes.post('/refresh-token', refreshToken);
 
 // Logout - /auth/logout
 authRoutes.post('/logout', authenticate, userLogout);
